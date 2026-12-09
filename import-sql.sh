@@ -11,7 +11,7 @@ gtfs_path="${gtfs_path:?missing/empty}"
 postprocessing_d_path="${GTFS_POSTPROCESSING_D_PATH:?missing/empty}"
 
 db_schema="${GTFS_IMPORTER_SCHEMA:?missing/empty}"
-final_db_schema="${GTFS_IMPORTER_FINAL_DB_SCHEMA:?missing/empty}"
+final_db_schema="${GTFS_IMPORTER_FINAL_SCHEMA:?missing/empty}"
 
 if [ "$verbose" != false ]; then
 	set -x # enable xtrace

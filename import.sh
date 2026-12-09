@@ -118,7 +118,7 @@ if [ "$verbose" = false ]; then
 	psql_args+=('--quiet')
 fi
 
-export GTFS_IMPORTER_FINAL_DB_SCHEMA="${GTFS_IMPORTER_SCHEMA:?missing/empty}"
+export GTFS_IMPORTER_FINAL_SCHEMA="${GTFS_IMPORTER_SCHEMA:?missing/empty}"
 export GTFS_IMPORTER_SCHEMA="${GTFS_IMPORTER_SCHEMA}_tmp"
 
 ./import-sql.sh \
