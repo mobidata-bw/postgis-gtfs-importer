@@ -31,7 +31,9 @@ echo 'BEGIN;'
 # As a workaround, we manually install the `postgis` extension here, "globally", i.e. outside of our custom schema.
 echo 'CREATE EXTENSION IF NOT EXISTS postgis;'
 
-echo 'SHOW search_path;' # todo: remove debugging
+if [ "$verbose" = true ]; then
+	echo 'SHOW search_path;'
+fi
 
 echo "CREATE SCHEMA \"$db_schema\";"
 
@@ -58,6 +60,7 @@ if [ -d "$postprocessing_d_path" ]; then
 	shopt -s nullglob
 	# todo: DRY this with the hash calculation in import.js
 	for file in "$postprocessing_d_path/"*; do
+		# todo: use `RAISE NOTICE` to log post-processing script's name?
 		echo -e "-- custom post-processing script $file.\n"
 		ext="${file##*.}"
 		if [ "$ext" = "sql" ]; then

@@ -35,6 +35,7 @@ if [[ -f '/etc/gtfs/preprocess.sh' ]]; then
 fi
 
 # Note: We're using gtfsclean, a fork of gtfstidy, but keep the flags backwards-compatible.
+# todo [breaking]: rename flag to GTFSCLEAN_BEFORE_IMPORT?
 if [ "${GTFSTIDY_BEFORE_IMPORT:-true}" != false ]; then
 	print_bold "Tidying GTFS feed using gtfsclean."
 	# Remove any leftovers from previous runs (e.g. pathways.txt/levels.txt)

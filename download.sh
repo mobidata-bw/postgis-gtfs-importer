@@ -6,7 +6,9 @@ set -o pipefail
 
 source "$(dirname "$(realpath "$0")")/lib.sh"
 
+# shellcheck disable=SC2016
 ua="${GTFS_DOWNLOAD_USER_AGENT:?'missing/empty $GTFS_DOWNLOAD_USER_AGENT'}"
+# shellcheck disable=SC2016
 gtfs_url="${GTFS_DOWNLOAD_URL:?'missing/empty $GTFS_DOWNLOAD_URL'}"
 
 if [ "$verbose" != false ]; then
